@@ -30,6 +30,8 @@ After reloading, a **Desktop** button sits at the bottom right of any page — i
 
 Nothing else needs configuring: the Host spawns a `powershell.exe` helper on demand (a few seconds the first time), then reuses it.
 
+**Not on the machine under view.** The Desktop shell renders this page inside the very screen the panel would capture, so opening it there photographs its own screen — the picture recurses and injected input feeds back. The button therefore explains instead of opening on that machine; use a phone or another device on the same Harness. Everywhere else the panel runs normally, and a short echo guard drops input that an injected click would otherwise replay back into the panel.
+
 ## How it works
 
 | Path | Role |

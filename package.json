@@ -1,6 +1,6 @@
 {
   "name": "@apple-twinings/dsh-remote-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "View and control the Windows desktop that runs DeepSeek Harness from the Web GUI, including from a phone.",
   "license": "MIT",
   "type": "module",

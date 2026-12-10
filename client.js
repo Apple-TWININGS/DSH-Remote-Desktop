@@ -32,6 +32,7 @@ window.__ModuleLoader__.load({
         resetZoom: '恢复 100%',
         immersive: '沉浸',
         toolbar: '工具栏',
+        selfViewNotice: '这里就是被查看的那台电脑，打开面板会拍到屏幕自身：画面无限递归，注入的点击还会回环。请用手机或另一台设备访问同一地址打开它。',
         hint: '点按=左键，长按=右键，拖动=拖拽；双指捏合=缩放，捏合时移动=平移；缩放到 100% 时双指滑动=滚轮',
         unauthorized: '会话未授权，请刷新页面后重试',
         unavailable: '桌面画面暂不可用',
@@ -66,6 +67,7 @@ window.__ModuleLoader__.load({
         resetZoom: 'Reset to 100%',
         immersive: 'Immersive',
         toolbar: 'Toolbar',
+        selfViewNotice: 'This is the machine being viewed, so the panel would photograph its own screen: the picture recurses and injected clicks feed back. Open the panel from a phone or another device instead.',
         hint: 'Tap = left click, long press = right click, drag = drag; pinch = zoom, move while pinching = pan; at 100% a two-finger swipe = wheel',
         unauthorized: 'This session is not authorized. Reload the page and try again.',
         unavailable: 'The desktop is unavailable',
@@ -138,8 +140,22 @@ window.__ModuleLoader__.load({
 
     function DesktopLauncher({ ctx }) {
       const [open, setOpen] = React.useState(false)
+      const [notice, setNotice] = React.useState(false)
       const localeVersion = useLocaleSignal(ctx)
       const t = React.useMemo(() => ctx.locale.bind(NAMESPACE), [ctx, localeVersion])
+      // The Desktop shell renders this page inside the very screen the panel
+      // would capture, so opening it there photographs itself: an endless
+      // mirror, and injected clicks land back on the panel. Refuse on the
+      // machine under view and point at a second screen instead.
+      const selfView = React.useMemo(
+        () => typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent ?? ''),
+        [],
+      )
+      React.useEffect(() => {
+        if (!notice) return undefined
+        const timer = setTimeout(() => setNotice(false), 6000)
+        return () => clearTimeout(timer)
+      }, [notice])
       React.useEffect(() => {
         if (!open) return undefined
         const onKey = (event) => {
@@ -152,12 +168,42 @@ window.__ModuleLoader__.load({
         React.Fragment,
         null,
         open ? h(DesktopPanel, { ctx, onClose: () => setOpen(false) }) : null,
+        notice
+          ? h(
+              'div',
+              {
+                style: {
+                  position: 'fixed',
+                  right: 16,
+                  bottom: 152,
+                  zIndex: PANEL_Z_INDEX,
+                  pointerEvents: 'auto',
+                  maxWidth: 260,
+                  padding: '10px 12px',
+                  borderRadius: 10,
+                  border: '1px solid var(--dsw-alias-border-l2)',
+                  background: 'var(--dsw-alias-bg-overlay)',
+                  color: 'var(--dsw-alias-label-primary)',
+                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.2)',
+                  fontSize: 12,
+                  lineHeight: 1.5,
+                },
+              },
+              t('selfViewNotice'),
+            )
+          : null,
         h(
           'button',
           {
             type: 'button',
-            onClick: () => setOpen(true),
-            title: t('title'),
+            onClick: () => {
+              if (selfView) {
+                setNotice(true)
+                return
+              }
+              setOpen(true)
+            },
+            title: selfView ? t('selfViewNotice') : t('title'),
             'aria-label': t('title'),
             style: {
               position: 'fixed',
@@ -216,6 +262,8 @@ window.__ModuleLoader__.load({
       const firstFrameRef = React.useRef(false)
       const inFlightRef = React.useRef(0)
       const flushTimerRef = React.useRef(null)
+      const echoGuardRef = React.useRef(0)
+      const textGuardRef = React.useRef(0)
       const settings = PRESETS[preset] ?? PRESETS.balanced
 
       const clampZoom = (value) => Math.min(4, Math.max(1, value))
@@ -243,6 +291,13 @@ window.__ModuleLoader__.load({
       const send = React.useCallback(
         (payload) => {
           if (inFlightRef.current > 6) return Promise.resolve()
+          // An injected action reaches this page as a real pointer event when
+          // the panel is looking at its own screen. Remember when we fired so
+          // the echo can be ignored instead of starting another round.
+          if (payload && ['move', 'down', 'up', 'click', 'double', 'wheel'].includes(payload.action)) {
+            echoGuardRef.current = Date.now() + 90
+          }
+          if (payload && payload.action === 'text') textGuardRef.current = Date.now() + 120
           inFlightRef.current += 1
           return fetch(endpoint('input'), {
             method: 'POST',
@@ -375,6 +430,7 @@ window.__ModuleLoader__.load({
       }, [send, finishGesture])
 
       const onPointerDown = (event) => {
+        if (Date.now() < echoGuardRef.current) return
         if (event.pointerType === 'mouse' && event.button !== 0) {
           const point = normalize(event)
           if (point && event.button === 2) send({ action: 'click', button: 'right', ...point })
@@ -529,6 +585,7 @@ window.__ModuleLoader__.load({
       }, [draft, send])
 
       const onKeyDown = (event) => {
+        if (Date.now() < textGuardRef.current) return
         const special = {
           Backspace: 'backspace',
           Enter: 'enter',
@@ -873,7 +930,10 @@ window.__ModuleLoader__.load({
           h('input', {
             type: 'text',
             value: draft,
-            onChange: (event) => setDraft(event.target.value),
+            onChange: (event) => {
+              if (Date.now() < textGuardRef.current) return
+              setDraft(event.target.value)
+            },
             onKeyDown,
             placeholder: t('textPlaceholder'),
             autoComplete: 'off',
