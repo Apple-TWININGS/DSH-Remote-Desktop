@@ -1,0 +1,3 @@
+- insert:
+    - id: remote-desktop
+      name: '@apple-twinings/dsh-remote-desktop'

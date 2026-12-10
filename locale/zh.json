@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "远程桌面",
+    "description": "在 Web 界面里全屏查看并操作运行 DeepSeek Harness 的这台 Windows 电脑：画面以 JPEG 流实时推送，鼠标、键盘和文字输入回传。页面右下角的「桌面」按钮即可打开，手机访问本 Harness 时同样可用，鉴权沿用当前浏览器的登录会话。截屏与输入只作用于承载本 Host 的交互式 Windows 会话。",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "title": "远程桌面",
+    "description": "查看并操作这台电脑的桌面"
+  }
+}

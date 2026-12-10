@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Remote desktop panel for DeepSeek Harness">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="0.55" stop-color="#101a33"/>
+      <stop offset="1" stop-color="#0a1428"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="150" y1="180" x2="1130" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f6bff"/>
+      <stop offset="1" stop-color="#1a3fa8"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16203a"/>
+      <stop offset="1" stop-color="#0f172b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1090" cy="90" r="180" fill="#2f6bff" opacity="0.12"/>
+  <circle cx="150" cy="560" r="150" fill="#7c5cff" opacity="0.10"/>
+
+  <text x="72" y="150" fill="#e8eeff" font-family="Segoe UI, PingFang SC, sans-serif" font-size="54" font-weight="600">Remote desktop</text>
+  <text x="72" y="204" fill="#8fa3c8" font-family="Segoe UI, PingFang SC, sans-serif" font-size="26">Windows desktop of the DeepSeek Harness host · on any screen, including a phone</text>
+
+  <!-- panel chrome -->
+  <rect x="72" y="248" width="1136" height="336" rx="20" fill="#0d1526" stroke="#22304d" stroke-width="2"/>
+  <rect x="72" y="248" width="1136" height="56" rx="20" fill="url(#chrome)"/>
+  <rect x="72" y="292" width="1136" height="12" fill="url(#chrome)"/>
+  <circle cx="104" cy="276" r="7" fill="#ff6b6b" opacity="0.85"/>
+  <circle cx="128" cy="276" r="7" fill="#ffd166" opacity="0.85"/>
+  <circle cx="152" cy="276" r="7" fill="#4ade80" opacity="0.85"/>
+  <text x="960" y="283" fill="#9fb2d6" font-family="Segoe UI, sans-serif" font-size="17">live · 1280×800 · DESKTOP</text>
+
+  <!-- captured desktop -->
+  <rect x="84" y="316" width="1112" height="256" rx="10" fill="#0a0f1d"/>
+  <rect x="84" y="316" width="1112" height="30" rx="10" fill="#131d33"/>
+  <rect x="84" y="330" width="1112" height="16" fill="#131d33"/>
+  <circle cx="104" cy="331" r="5" fill="#3b7bff" opacity="0.8"/>
+  <rect x="120" y="327" width="92" height="8" rx="4" fill="#2a3a5c"/>
+  <rect x="224" y="327" width="64" height="8" rx="4" fill="#2a3a5c"/>
+
+  <rect x="104" y="360" width="220" height="120" rx="10" fill="url(#screen)" opacity="0.9"/>
+  <rect x="104" y="360" width="220" height="120" rx="10" fill="none" stroke="#5b8dff" stroke-width="2" opacity="0.6"/>
+  <rect x="122" y="382" width="120" height="10" rx="5" fill="#dce8ff" opacity="0.9"/>
+  <rect x="122" y="404" width="176" height="8" rx="4" fill="#c3d5ff" opacity="0.55"/>
+  <rect x="122" y="422" width="150" height="8" rx="4" fill="#c3d5ff" opacity="0.4"/>
+  <rect x="122" y="450" width="72" height="14" rx="7" fill="#ffffff" opacity="0.85"/>
+
+  <rect x="344" y="360" width="300" height="16" rx="8" fill="#2b3b5e"/>
+  <rect x="344" y="392" width="392" height="10" rx="5" fill="#24314d"/>
+  <rect x="344" y="414" width="360" height="10" rx="5" fill="#24314d"/>
+  <rect x="344" y="436" width="404" height="10" rx="5" fill="#24314d"/>
+  <rect x="344" y="458" width="300" height="10" rx="5" fill="#24314d"/>
+
+  <rect x="780" y="360" width="392" height="120" rx="12" fill="#111b30" stroke="#26365a" stroke-width="2"/>
+  <rect x="800" y="384" width="200" height="10" rx="5" fill="#2e4066"/>
+  <rect x="800" y="408" width="352" height="8" rx="4" fill="#22314f"/>
+  <rect x="800" y="428" width="300" height="8" rx="4" fill="#22314f"/>
+  <rect x="800" y="448" width="336" height="8" rx="4" fill="#22314f"/>
+
+  <!-- zoom cluster -->
+  <rect x="100" y="520" width="150" height="36" rx="18" fill="#0f172b" stroke="#2b3b5e" stroke-width="2"/>
+  <text x="118" y="545" fill="#c9d7f5" font-family="Segoe UI, sans-serif" font-size="20">−</text>
+  <text x="146" y="545" fill="#e8eeff" font-family="Segoe UI, sans-serif" font-size="18">150%</text>
+  <text x="214" y="545" fill="#c9d7f5" font-family="Segoe UI, sans-serif" font-size="20">+</text>
+
+  <!-- pointer -->
+  <path d="M866 424l46 112 17-42 45-15-108-55z" fill="#ffffff" stroke="#1a3fa8" stroke-width="4" stroke-linejoin="round"/>
+</svg>

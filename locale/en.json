@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Remote desktop",
+    "description": "Shows the Windows desktop of the computer running DeepSeek Harness in a full-screen panel of the Web GUI and sends pointer, key, and text input back to it. Open the Desktop button at the bottom right of any page, including on a phone that reaches this Harness. Streaming JPEG frames follow the chosen quality preset; input uses the same authenticated browser session. Screen capture and input remain limited to the interactive Windows session that owns this Host.",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": {
+    "title": "Remote desktop",
+    "description": "Live view and control of this computer's desktop"
+  }
+}

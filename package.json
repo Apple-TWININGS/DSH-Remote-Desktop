@@ -1,0 +1,51 @@
+{
+  "name": "@apple-twinings/dsh-remote-desktop",
+  "version": "1.0.0",
+  "description": "View and control the Windows desktop that runs DeepSeek Harness from the Web GUI, including from a phone.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Apple-TWININGS/DSH-Remote-Desktop.git"
+  },
+  "homepage": "https://github.com/Apple-TWININGS/DSH-Remote-Desktop#readme",
+  "bugs": {
+    "url": "https://github.com/Apple-TWININGS/DSH-Remote-Desktop/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "remote-desktop",
+    "screen-sharing",
+    "windows",
+    "phone"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
