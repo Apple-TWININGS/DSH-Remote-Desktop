@@ -97,6 +97,7 @@ window.__ModuleLoader__.load({
       { label: '↓', name: 'down' },
       { label: '→', name: 'right' },
       { label: 'Win', name: 'win' },
+      { label: 'Win+R', hotkey: 'r', keys: ['win'] },
       { label: 'Alt+Tab', hotkey: 'tab', keys: ['alt'] },
       { label: 'Ctrl+C', hotkey: 'c', keys: ['ctrl'] },
       { label: 'Ctrl+V', hotkey: 'v', keys: ['ctrl'] },
