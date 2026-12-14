@@ -4,7 +4,7 @@ English | [中文](#中文)
 
 Open the desktop of the Windows machine that runs DeepSeek Harness in a full-screen panel of the Web GUI and drive it with a mouse, a keyboard, or a phone. The picture is a JPEG stream produced on the Host; input travels back over the same authenticated browser session the rest of the harness uses.
 
-![panel](docs/preview.svg)
+![panel](docs/preview.png)
 
 ## What it does
 
